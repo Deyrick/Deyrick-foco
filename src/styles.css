@@ -606,11 +606,7 @@ select.input {
   margin-top: 14px;
 }
 
-/* Timer: xícara grande, ocupando a página */
-.timer-view {
-  max-width: 1120px;
-}
-
+/* Timer: xícara em cima, opções embaixo, em uma coluna */
 .stage,
 .side {
   display: flex;
@@ -624,33 +620,9 @@ select.input {
 }
 
 .cup-wrap {
-  width: max(220px, min(360px, 78vw, 44vh));
+  width: max(220px, min(400px, 78vw, 45vh));
 }
 
 .clock {
-  font-size: clamp(54px, 15vw, 72px);
-}
-
-@media (min-width: 1000px) {
-  .timer-view {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
-    gap: 48px;
-    align-items: start;
-  }
-
-  .stage {
-    position: sticky;
-    top: 32px;
-    min-height: calc(100dvh - 96px);
-    justify-content: center;
-  }
-
-  .cup-wrap {
-    width: max(240px, min(400px, 100%, 45vh));
-  }
-
-  .clock {
-    font-size: clamp(68px, 6vw, 92px);
-  }
+  font-size: clamp(54px, 15vw, 88px);
 }
