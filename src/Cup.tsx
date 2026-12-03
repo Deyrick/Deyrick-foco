@@ -6,7 +6,7 @@ const WAVE = 'M78 96' + ' q15.5 -5 31 0 t31 0'.repeat(4) + ' V230 H78 Z';
 export default function Cup({ level, running, label }: { level: number; running: boolean; label: string }) {
   const l = Math.min(1, Math.max(0, level));
   return (
-    <svg viewBox="0 0 300 250" className={`cup ${running ? 'running' : ''}`} role="img" aria-label={label}>
+    <svg viewBox="-10 0 300 250" className={`cup ${running ? 'running' : ''}`} role="img" aria-label={label}>
       <defs>
         <clipPath id="cup-inside">
           <path d="M79 84 H201 V184 a27 27 0 0 1 -27 27 H106 a27 27 0 0 1 -27 -27 Z" />

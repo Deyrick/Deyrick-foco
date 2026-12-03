@@ -605,3 +605,52 @@ select.input {
 .cup-wrap .clock {
   margin-top: 14px;
 }
+
+/* Timer: xícara grande, ocupando a página */
+.timer-view {
+  max-width: 1120px;
+}
+
+.stage,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.stage {
+  align-items: center;
+}
+
+.cup-wrap {
+  width: max(220px, min(460px, 88vw, 54vh));
+}
+
+.clock {
+  font-size: clamp(56px, 16vw, 80px);
+}
+
+@media (min-width: 1000px) {
+  .timer-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .stage {
+    position: sticky;
+    top: 32px;
+    min-height: calc(100dvh - 96px);
+    justify-content: center;
+  }
+
+  .cup-wrap {
+    width: max(260px, min(560px, 100%, 56vh));
+  }
+
+  .clock {
+    font-size: clamp(80px, 7.5vw, 112px);
+  }
+}
