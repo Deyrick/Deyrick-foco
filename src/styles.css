@@ -624,11 +624,11 @@ select.input {
 }
 
 .cup-wrap {
-  width: max(220px, min(460px, 88vw, 54vh));
+  width: max(220px, min(360px, 78vw, 44vh));
 }
 
 .clock {
-  font-size: clamp(56px, 16vw, 80px);
+  font-size: clamp(54px, 15vw, 72px);
 }
 
 @media (min-width: 1000px) {
@@ -647,10 +647,10 @@ select.input {
   }
 
   .cup-wrap {
-    width: max(260px, min(560px, 100%, 56vh));
+    width: max(240px, min(400px, 100%, 45vh));
   }
 
   .clock {
-    font-size: clamp(80px, 7.5vw, 112px);
+    font-size: clamp(68px, 6vw, 92px);
   }
 }
