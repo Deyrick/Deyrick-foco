@@ -1,6 +1,8 @@
-# Foco
+<p align="center"><img src="docs/capa.png" alt="Foco" width="100%"></p>
 
 Timer de foco com tags, estatísticas, tarefas, hábitos e metas. Web app em React + TypeScript + Vite, sem backend: os dados ficam no `localStorage` do navegador.
+
+<p align="center"><img src="docs/painel.png" alt="As cinco telas do app" width="100%"></p>
 
 ## Rodar
 
@@ -23,6 +25,11 @@ npm run preview  # serve o build
 
 ## Estrutura
 
-- `src/store.ts`: estado global, persistência e ações
-- `src/views/`: uma tela por aba
-- `src/utils.ts`: datas, formatação e som
+| Arquivo | Conteúdo |
+|---|---|
+| `src/store.ts` | Estado global, persistência e ações |
+| `src/views/` | Uma tela por aba |
+| `src/Cup.tsx` | A xícara do timer |
+| `src/utils.ts` | Datas, formatação e som |
+
+<p align="center"><sub><b>Deyrick Santos</b> · Private Banker</sub></p>
