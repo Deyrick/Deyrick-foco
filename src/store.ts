@@ -156,3 +156,32 @@ export const actions = {
     setState((s) => ({ ...s, goals: s.goals.filter((g) => g.id !== id) }));
   },
 };
+
+/* Tarefas que chegam de outro app (ex.: Radar do CRM) pelo link:
+   .../#add=<base64url de ["tarefa 1","tarefa 2"]>. Fica depois do #, então não vai a servidor nenhum.
+   Adiciona só o que ainda não está aberto e limpa o endereço. */
+function importFromHash() {
+  try {
+    const m = location.hash.match(/[#&]add=([^&]+)/);
+    if (!m) return;
+    const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+    const titles: unknown = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (Array.isArray(titles)) {
+      const open = new Set(state.tasks.filter((t) => !t.done).map((t) => t.title.trim().toLowerCase()));
+      titles
+        .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+        .slice(0, 30)
+        .map((t) => t.trim().slice(0, 300))
+        .filter((t) => !open.has(t.toLowerCase()))
+        .forEach((t) => {
+          open.add(t.toLowerCase());
+          actions.addTask(t);
+        });
+    }
+  } catch {
+    /* link inválido: ignora */
+  }
+  history.replaceState(null, '', location.pathname + location.search);
+}
+importFromHash();
